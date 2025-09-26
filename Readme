@@ -1,0 +1,36 @@
+Setup
+
+Downlod the project from github, unzip and jut run the below commands:
+
+Make sure docker is installed in the laptop
+
+1. docker build -t sensor-pipeline .
+2. docker run --rm -v ${PWD}/data:/app/data sensor-pipeline
+
+You will see logs geenrated by DuckBB and by the code.
+
+
+
+Architecture
+
+This Sensor project implements a modular ETL pipeline with validation report at last.
+
+1. Ingestion : This process took raw data baed on checkpoint.json and do the log ingestion and incremntal load. If no checkpoint json i created it will take all file from data/raw folder and then creates a checkpoint file with the latest date processed and save the data at data/staging path.
+
+2. Transform : This process basically ceans the data, derive features like daily avg, 7 day rolling avg, anomaly detection and calibration.
+
+3. Loading : After transformation, we will load the data to data/processed path.
+
+4. Validation : This process validates data type, range check, gap in hourly data and other stats.
+
+
+Calibration and Anomaly
+
+1 Anomaly : A reading of sensor is flagged as anomalous if the value is outside if the range. Have defined value for eah type of sensor.
+
+2. Calibration : Have defined hardcoded mulitplier and offset and using that i am calculating from the formula given in assignment.
+
+
+Samplpe Report 
+
+For Sample Report, please check data/report/ folder.
